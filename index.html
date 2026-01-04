@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servicios de Limpieza Profesional | B.A. CLEANING SERVICES INC.</title>
+  <meta name="description" content="Servicios de limpieza residencial y comercial en Estados Unidos. Atención en español e inglés.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top thin bar with centered company name -->
+  <div class="topbar">
+    <div class="container small center">B.A. CLEANING SERVICES INC.</div>
+  </div>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <h1 class="hero-title">Servicios de Limpieza Profesional</h1>
+      <p class="hero-sub">Residencial y Comercial. ¡Deje que nosotros nos encarguemos del trabajo sucio!</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-call" href="tel:+18888339393" aria-label="Llamar ahora al (888) 833 9393">📞 Llamar Ahora</a>
+        <a class="btn btn-message" href="https://wa.me/18888339393?text=Hola%20quiero%20un%20presupuesto" target="_blank" rel="noopener">💬 Enviar Mensaje</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="services-grid">
+      <div class="service card">🏠<span>Limpieza de Casas</span></div>
+      <div class="service card">🏢<span>Oficinas</span></div>
+      <div class="service card">🧹<span>Post-Construcción</span></div>
+      <div class="service card">✨<span>Deep Cleaning</span></div>
+    </section>
+
+    <section class="gallery">
+      <img img="imagenes/trabajo.jpg" alt="trabajo">      <!-- Si quieres descargar las imágenes localmente, crea la carpeta `images/` y guarda los archivos ahí, luego reemplaza src por "images/imagen1.jpg" -->
+    </section>
+
+    <section id="contacto" class="contact">
+      <h2>Contacto</h2>
+      <p>Llámanos o envíanos un mensaje y te responderemos en breve.</p>
+
+      <div class="contact-row">
+        <a class="contact-block" href="tel:+18888339393">📞 (888) 833 9393</a>
+        <a class="contact-block" href="mailto:contact@bacleaning.example">✉️ contact@bacleaning.example</a>
+      </div>
+
+      <form class="contact-form" action="https://formspree.io/f/{your-id}" method="POST">
+        <!-- Replace {your-id} with your Formspree ID if you want forms to work without backend -->
+        <input name="name" type="text" placeholder="Nombre" required>
+        <input name="phone" type="tel" placeholder="Teléfono (opcional)">
+        <input name="email" type="email" placeholder="Correo electrónico" required>
+        <textarea name="message" rows="4" placeholder="Cuéntanos qué necesitas" required></textarea>
+        <button type="submit" class="btn btn-primary">Enviar</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div class="container small center">© 2026 B.A. CLEANING SERVICES INC. Licenciados y Asegurados. Imágenes: Unsplash (uso gratuito).</div>
+    </footer>
+  </main>
+
+  <!-- Floating call button for mobile -->
+  <a class="floating-call" href="tel:+18888339393" aria-label="Llamar al (888) 833 9393">📞</a>
+
+  <script>
+    // Small enhancement: when user clicks call button on non-mobile, show a hint
+    (function(){
+      const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+      const callButtons = document.querySelectorAll('a[href^="tel:"]');
+      if(!isMobile){
+        callButtons.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            // On desktop, tel: may not work as expected; show small confirmation
+            const ok = confirm('¿Deseas iniciar una llamada a (888) 833 9393? Si estás en escritorio, tu aplicación de llamadas (ej. Skype) se abrirá si está configurada.');
+            if(!ok) e.preventDefault();
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
